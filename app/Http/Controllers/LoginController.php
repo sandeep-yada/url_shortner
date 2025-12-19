@@ -21,6 +21,7 @@ class LoginController extends Controller
         }catch(\Exception $e){
             \Log::info('error while login'.$e->getMessage());
         }
+        return redirect('/');
     }
 
     public function logout()
