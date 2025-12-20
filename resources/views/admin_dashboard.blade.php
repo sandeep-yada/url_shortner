@@ -1,5 +1,7 @@
 @include('navbar')
+<a href="{{route('invite')}}">invite</a>
+<br><br>
+<a href="{{route('generate')}}">generate url</a>
+<br><br>
 
-<br>
-
-admin
+@include('url_list')

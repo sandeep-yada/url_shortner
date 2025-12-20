@@ -12,20 +12,28 @@ class DashboardController extends Controller
             if(!\Auth::check())
             return redirect('/');
 
-            \Log::info(\Auth::user()->name);
 
+            if(\Auth::user()->roles=='super_admin'){
+                $urlData = \App\Models\User::with('urls','company')->get()->toArray();
+                return view('super_admin_dashboard',compact('urlData'));   
+            }
 
-            if(\Auth::user()->roles=='supar_admin')
-            return view('supar_admin_dashboard');
+            if(\Auth::user()->roles=='admin'){
+               $companyId =  \Auth::user()->company_id;
+               $urlData = \App\Models\User::with('urls','company')->where('company_id',$companyId)->get()->toArray();
 
-            if(\Auth::user()->roles=='admin')
-            return view('admin_dashboard');
+               return view('admin_dashboard',compact('urlData'));
+            }
 
-            if(\Auth::user()->roles=='member')
-            return view('member_dashboard');
+            if(\Auth::user()->roles=='member'){
+               $userId =  \Auth::user()->id;
+               $urlData = \App\Models\User::with('urls','company')->where('id',$userId)->get()->toArray();
+
+               return view('member_dashboard',compact('urlData'));
+            }
 
         }catch(\Exception $e){
-            \Log::info('error while login'.$e->getMessage());
+            \Log::info('error while getting data'.$e->getMessage());
         }
         return redirect('/');
     }

@@ -13,8 +13,15 @@
         <input type="text" name="email" id="email">
         <br><br>
         <label for="password">Password</label>
-        <input type="text" name="password" id="password">
+        <input type="password" name="password" id="password">
         <button type="submit">Login</button>
     </form>
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+@endif
 </body>
 </html>

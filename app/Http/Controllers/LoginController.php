@@ -8,14 +8,13 @@ class LoginController extends Controller
 {
     public function login(Request $request)
     {
-        try{
-            $data = $request->validate([
-                'email'=>'required|email',
-                'password'=>'required|min:5',
-            ]);
-
+        $data = $request->validate([
+            'email'=>'required|email',
+            'password'=>'required',
+        ]);
+        
+        try{    
             if(\Auth::attempt($data)){
-                \Log::info(\Auth::user()->name);
                 return redirect()->route('dashboard');
             }
         }catch(\Exception $e){
@@ -28,7 +27,6 @@ class LoginController extends Controller
     {
         try{
             \Auth::logout();
-            \Log::info(\Auth::user());
         }catch(\Exception $e){
             \Log::info('error while logout'.$e->getMessage());
         }

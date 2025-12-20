@@ -18,10 +18,9 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
             \App\Models\User::create([
-                'name'=>'supar admin user',
-                'email'=>'suparadmin@gmail.com',
-                'password'=>bcrypt('suparadmin'),
-                'roles'=>'supar_admin'
+                'email'=>'superadmin@gmail.com',
+                'password'=>bcrypt('superadmin'),
+                'roles'=>'super_admin'
             ]);
 
     }
