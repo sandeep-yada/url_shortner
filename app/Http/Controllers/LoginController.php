@@ -18,9 +18,9 @@ class LoginController extends Controller
                 return redirect()->route('dashboard');
             }
         }catch(\Exception $e){
-            \Log::info('error while login'.$e->getMessage());
+           return back()->withErrors(['error_message' => 'error while generating url '.$e->getMessage()]);
         }
-        return redirect('/');
+        return back()->withErrors(['error_message' => 'please enter email correct email and password ']);
     }
 
     public function logout()

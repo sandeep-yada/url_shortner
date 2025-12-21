@@ -13,7 +13,7 @@
         <input type="text" name="email" id="email">
         <br><br>
         <label for="password">Password</label>
-        <input type="password" name="password" id="password">
+        <input type="text" name="password" id="password">
         <button type="submit">Login</button>
     </form>
     @if ($errors->any())

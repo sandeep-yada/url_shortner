@@ -15,7 +15,7 @@
         <input type="text" name="email" id="email">
     <br><br>
         <label for="email">Enter Password : </label>
-        <input type="password" name="password" id="password">
+        <input type="text" name="password" id="password">
     <br><br>
     <label for="">Select roles : </label>
     @if(auth()->user()->roles == 'super_admin')

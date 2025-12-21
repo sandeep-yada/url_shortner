@@ -6,15 +6,15 @@ Mysql
 git clode git@github.com:sandeep-yada/url_shortner.git
 
 # create .env file with existing .env.example
-cp .env.example .env
-
-# generate app key
-php artisan key:generate
+copy .env.example .env
 
 ## create vender file
 composer install
 
-### create database
+# generate app key
+php artisan key:generate
+
+### create database if using linux
 create database shortUrl
 
 #### create tables
@@ -26,3 +26,14 @@ php artisan db:seed
 ###### can use optimize for cached and clear cache
 php artisan optimize:clear
 php artisan optimize
+
+# run
+php artisan serve
+
+## super admin and password by seeder
+email:-      superadmin@gmail.com
+password:-   superadmin
+
+
+
+
