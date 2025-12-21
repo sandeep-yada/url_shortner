@@ -1,3 +1,4 @@
+@include('navbar')
 <form action="/create/url" method="post">
     @csrf
     <label for="long_url">Enter Long Url</label>

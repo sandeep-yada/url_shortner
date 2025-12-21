@@ -28,8 +28,9 @@ class InviteController extends Controller
         ]);
         try{
             $companyData = \App\Models\Company::firstOrCreate(['company_name'=>$data['company_name']]);
-
+            
             $userData = \App\Models\User::create([
+                'name'=> \Arr::first(explode('@',$data['email'])),
                 'email'=>$data['email'],
                 'password'=>bcrypt($data['password']),
                 'roles'=>$data['roles'],
@@ -37,7 +38,7 @@ class InviteController extends Controller
             ]);
 
         }catch(\Exception $e){
-            \Log::info('error while invitation '.$e->getMessage());
+            back()->withErrors(['error_message' => 'error while inviting  '.$e->getMessage()]);
         }
         return redirect()->route('dashboard');
     }

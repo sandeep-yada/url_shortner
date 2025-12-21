@@ -14,7 +14,7 @@ class DashboardController extends Controller
 
 
             if(\Auth::user()->roles=='super_admin'){
-                $urlData = \App\Models\User::with('urls','company')->get()->toArray();
+                $urlData = \App\Models\User::with('urls','company')->where('company_id','!=',null)->get()->toArray();
                 return view('super_admin_dashboard',compact('urlData'));   
             }
 

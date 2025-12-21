@@ -1,4 +1,4 @@
-<span>{{auth()->user()->roles}} : </span>
+<span>{{auth()->user()->name}} : </span>
 <a href="{{route('logout')}}">Logout</a>
 <br><br>
 
