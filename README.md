@@ -1,21 +1,25 @@
 # Used
 Laravel 12
-Mysql
+Mysql 
+php 8.2
 
 # clone
-git clode git@github.com:sandeep-yada/url_shortner.git
+git clone https://github.com/sandeep-yada/url_shortner.git
 
 # create .env file with existing .env.example
-copy .env.example .env
+copy .env.example .env  or cp .env.example .env
 
-## create vender file
+#change credentials
+like db password  etc
+
+## create vendor file
 composer install
 
 # generate app key
 php artisan key:generate
 
 ### create database if using linux
-create database shortUrl
+create database shortUrl  
 
 #### create tables
 php artisan migrate
